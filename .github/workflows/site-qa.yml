@@ -1,4 +1,4 @@
-name: School SON static QA
+name: School SON static and browser QA
 on:
   push:
     branches: ["release/**"]
@@ -16,3 +16,21 @@ jobs:
         with:
           node-version: "22"
       - run: node qa/check-site.mjs
+  browser:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node qa/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: son-visual-smoke
+          path: qa-artifacts/
+          if-no-files-found: ignore
