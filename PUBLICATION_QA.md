@@ -44,3 +44,9 @@ The existing historical catalogue includes older unverified records. Automated d
 
 ## Release note
 This preparation does not itself deploy or publish the website. Publish after remaining catalogue and release checks.
+
+## Follow-up catalogue review — 12 December 2026
+- Seven expired source records archived; 38 open records without today's review marker moved to watchlist. Historical records retained, not certified current.
+- Toyota Dream Car, YRIS essay prize, UNSW STEM hobby and MTA NSW composer rules checked against official pages; eligibility, deadlines and fees corrected where supported.
+- Six previously reviewed deadlines recorded. Deadline verification is not full eligibility or fee verification.
+- Remaining watchlist and qualifications require individual provider checks. School approval confirmed; noindex retained. Recheck before Term 1 distribution.
