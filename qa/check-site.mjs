@@ -9,7 +9,7 @@ for (const name of ['index.html','qualifications.html']) {
 const errors = [], warnings = [];
 for (const [name,s] of Object.entries(pages)) {
   if (!s.toLowerCase().startsWith('<!doctype html>')) errors.push(name + ': missing doctype');
-  if (s.includes('content="noindex, nofollow"')) errors.push(name + ': disallows indexing');
+  if (!s.includes('content="noindex, nofollow"')) errors.push(name + ': school link-only indexing policy missing');
   const html=s.split('<script>')[0];
   if (/Website v1\.3|Qualifications edition: 2 December 2026|Opportunity edition: 2 December 2026|opportunity edition • Website v1\.3/i.test(html)) errors.push(name + ': edition metadata still shown');
   const ids=[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

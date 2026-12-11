@@ -5,7 +5,7 @@ Prepared 12 December 2026 for **Santa Sophia Catholic College**. Changes are pro
 ## Content and editorial changes
 - The home-page metrics panel no longer prints edition or website version metadata.
 - The page footers retain truthful third-party eligibility and browser-storage notices but omit release numbers and dated editions.
-- Both pages have indexable metadata prepared for publication. Do not merge until the College confirms the deployment and desired search visibility.
+- Both pages instruct search engines not to index or follow links. Public hosting is not access control.
 - Existing stable opportunity and qualification identifiers, bookmark storage keys, search filters and links between the two pages are retained.
 - Open opportunities without a confirmed registration deadline now appear in the watchlist, not the open count. This is a conservative presentation rule, not evidence that an organiser has closed an ongoing program.
 
@@ -29,7 +29,7 @@ The Open University OpenLearn:
 - https://www.open.edu/openlearn/health-sports-psychology/childrens-wellbeing-and-creativity/content-section-0
 
 ## Mandatory publication gate
-- [ ] College approval of the school version, branding, hosting and search visibility.
+- [x] College publication approval confirmed by project owner; school communications link distribution only.
 - [ ] Browser check on current Chrome, Safari and mobile layouts.
 - [ ] Keyboard-navigation, focus, responsive overflow and screen-reader review.
 - [ ] All internal navigation, forms, tour, filters, cards, saved exports/imports, dark/light readability where applicable.
@@ -43,4 +43,4 @@ The Open University OpenLearn:
 The existing historical catalogue includes older unverified records. Automated date expiry does not independently validate an organiser's present availability. For public use, continue the regular manual verification/update workflow; do not claim every listed record was freshly rechecked.
 
 ## Release note
-This preparation does not itself deploy or publish the website. Publish only after review and final College approval.
+This preparation does not itself deploy or publish the website. Publish after remaining catalogue and release checks.
