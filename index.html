@@ -3162,17 +3162,18 @@ const DATA = [
     "title": "The INmag Student Publishing Open Call",
     "level": "national",
     "category": "Creative & media",
-    "status": "watch",
+    "status": "open",
     "kind": "Competition / program",
     "who": "Young creators up to 16; parent or carer must submit",
     "cost": "Free to submit",
-    "deadline": "Ongoing registration / check organiser",
+    "deadline": "Ongoing — no published closing date",
     "deadlineISO": "",
     "source": "theINmag",
     "url": "https://theinmag.com.au/pages/send-in",
     "description": "Send original writing, art or photos for potential publication in a children’s magazine. A grown-up submits and gives permission.",
-    "checked": "2026-12-01",
-    "origin": "Organiser page reviewed 1 Dec 2026"
+    "checked": "2026-12-13",
+    "origin": "Official submission page confirms submissions always open; 13 Dec 2026",
+    "rollingConfirmed": true
   },
   {
     "id": "1030",
@@ -8953,6 +8954,24 @@ const DATA = [
     "description": "Conduct a safe classroom science investigation and submit a 4–5 minute video. Over $10,000 in prizes across categories.",
     "checked": "2026-12-12",
     "origin": "Official 2027 competition page"
+  },
+  {
+    "id": "son-stjohn-youth-2026",
+    "title": "St John NSW Youth and Cadets",
+    "level": "state",
+    "category": "Community & volunteering",
+    "status": "open",
+    "kind": "Competition / program",
+    "who": "Cadets aged 11–18; parent/carer and local division involvement",
+    "cost": "Confirm membership and uniform fees with organiser",
+    "deadline": "Ongoing — no published closing date",
+    "deadlineISO": "",
+    "rollingConfirmed": true,
+    "source": "St John Ambulance NSW",
+    "url": "https://stjohnnsw.com.au/get-involved/st-john-youth/",
+    "description": "Join a supervised youth program focused on community service, teamwork and first aid education. Weekly meetings during school terms; local availability applies.",
+    "checked": "2026-12-13",
+    "origin": "Official youth page displays Apply now; 13 Dec 2026"
   }
 ],
   HUBS = [
@@ -9054,8 +9073,9 @@ const cached=store.get('son-sscc-saved-v1',[]);
 let saved=new Set(Array.isArray(cached)?cached.filter(x=>typeof x==='string'):[]);function persistSaved(){return store.set('son-sscc-saved-v1',[...saved])}let level='all',page=0,savedOnly=false;
 const pageSize=18;let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
 function days(x){if(!x.deadlineISO)return null;const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);return Math.round((new Date(x.deadlineISO+'T12:00:00')-today)/86400000)}
-function statusOf(x){const d=days(x);if((x.status==='open'||x.status==='previous'||x.status==='upcoming')&&d!==null&&d<0)return'archive';if(x.status==='open'&&!confirmedDeadline(x))return'watch';return x.status==='previous'?'watch':x.status}
+function statusOf(x){const d=days(x);if((x.status==='open'||x.status==='previous'||x.status==='upcoming')&&d!==null&&d<0)return'archive';if(x.status==='open'&&!confirmedDeadline(x)&&!confirmedRolling(x))return'watch';return x.status==='previous'?'watch':x.status}
 // Registration dates and accessible urgency indicators.
+function confirmedRolling(x) { return x.status === 'open' && x.rollingConfirmed === true && !x.deadlineISO && Boolean(x.checked); }
 function confirmedDeadline(x) {
   return x.status === 'open' &&
     /^\d{4}-\d{2}-\d{2}$/.test(x.deadlineISO || '') &&
@@ -9074,6 +9094,7 @@ function listedDate(x) {
 }
 
 function deadlineInfo(x) {
+  if (confirmedRolling(x)) return {colour:'grey', hint:'Ongoing applications; no fixed closing date'};
   const d = confirmedDeadline(x) ? days(x) : null;
   if (d === null || !Number.isFinite(d)) return {colour:'grey', hint:'Registration deadline not confirmed'};
   if (d < 0) return {colour:'grey', hint:'Listed registration date has passed'};
@@ -9084,7 +9105,7 @@ function deadlineInfo(x) {
 
 function deadlineMarkup(x) {
   const {colour, hint} = deadlineInfo(x);
-  const label = confirmedDeadline(x) ? 'Registration closes' : 'Listed timing';
+  const label = confirmedDeadline(x) ? 'Registration closes' : confirmedRolling(x) ? 'Application availability' : 'Listed timing';
   return '<div class="deadline-line"><span class="deadline-dot ' + colour +
     '" role="img" aria-label="' + esc(hint) + '" title="' + esc(hint) +
     '"></span><div><small>' + label + '</small><strong>' + esc(listedDate(x)) +
