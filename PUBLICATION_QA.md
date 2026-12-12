@@ -1,52 +1,36 @@
-# SON school publication readiness — release review
+# School publication readiness
 
-Prepared 12 December 2026 for **Santa Sophia Catholic College**. Changes are proposed on a release branch and must be reviewed before publication.
+**Ready for review. School-only publication still needs an access decision and a launch-day content check.** This assessment covers the school edition prepared on 12 December 2026 UTC for Santa Sophia Catholic College. The branch starts at `d312129` on main and does not merge the earlier ongoing-application proposal. It changes no live hosting or domain settings.
 
-## Content and editorial changes
-- The home-page metrics panel no longer prints edition or website version metadata.
-- The page footers retain truthful third-party eligibility and browser-storage notices but omit release numbers and dated editions.
-- Both pages instruct search engines not to index or follow links. Public hosting is not access control.
-- Existing stable opportunity and qualification identifiers, bookmark storage keys, search filters and links between the two pages are retained.
-- Open opportunities without a confirmed registration deadline now appear in the watchlist, not the open count. This is a conservative presentation rule, not evidence that an organiser has closed an ongoing program.
+See [catalogue counts, sources and limitations](VERIFICATION.md) and the [record-by-record review](qa/catalogue-review.csv). The [maintenance guide](README.md) describes the fortnightly update process.
 
-## Organiser-verified updates (12 December 2026)
-- North Sydney Young Writers' Award: https://www.northsydney.nsw.gov.au/young-writers ; local residency and under-16 guardian consent: https://www.northsydney.nsw.gov.au/xfp/form/202
-- RAS AB Paterson Bush Poetry: https://www.rasnsw.com.au/education/ras-ab-paterson-bush-poetry-award/
-- NSW STEM Equity & Access Program: https://www.nsw.gov.au/grants-and-funding/2027-stem-equity-and-access-program ; school staff must apply.
-- Harmony Poster: https://movingforwardtogether.org.au/poster-competition/
-- Harmony Songwriting: https://movingforwardtogether.org.au/songwriting-competition/
+## Verification results
 
-## New open listings (official source checked 12 December 2026)
-- Macquarie University Ideas Challenge: https://studentstartups.com.au/blog/ic6
-- Harmony Short Film Competition: https://movingforwardtogether.org.au/short-film-competition/
-- Anzac Day Schools' Awards: https://anzacportal.dva.gov.au/classroom/anzac-day-schools-awards
+| Area | Result and remaining work |
+| --- | --- |
+| Opportunity quality | The snapshot has 550 records. Of 201 open opportunities, 72 have dated closes and 129 have active participation routes without a published close. Check capacity, school bookings and consent. The 349 watchlist cards include future and archived rounds. |
+| Learning pathways | 125 entries, including 102 free, 13 requiring staff guidance and 112 outside that guidance-only group. Review paid subscriptions and exam rules. Coursework, digital recognition, assessed units and regulated credentials are distinguished. |
+| Calendar and navigation | Open totals, locations, recommended cards, picks, saved items and watchlist use the same status logic. Announced openings require fresh confirmation. A one-minute interval, tab visibility, page return and window focus trigger date checks. Days follow the reader’s device, including across daylight saving. Check the organiser’s exact time on closing day. |
+| Presentation | School identity and navigation retained. Removed edition wording. Text and icon shapes supplement colour. Increased small-heading contrast and replaced a missing external-arrow glyph with an inline icon. |
+| Accessibility | Keyboard focus, tour dismissal, details, navigation and bookmark controls exercised. Local axe-core 4.14.1 checks for WCAG 2.0/2.1 A and AA reported no violations after contrast fixes in the scanned Chromium states. Some colour, name and ARIA checks were inconclusive. Manual screen-reader, zoom, keyboard-only and high-contrast review remains. |
+| Responsive behaviour | Chromium checks at 1440×900, 820×1180 and 390×844. Additional inspection at 320 pixels. No horizontal page overflow seen. Check real College devices, mobile Safari, macOS Safari and Firefox. |
+| Performance | Standalone files about 611 KB and 318 KB. No runtime dependency added. Only 18 cards render at a time. A local headless Chromium sample over 60 filter changes with layout measured median about 23 ms and 11 ms, 95th percentile about 75 ms and 35 ms respectively. Single loopback loads were about 1.44 s and 0.11 s. These are environment-specific observations, not school-network benchmarks. |
+| Privacy | Both pages use robots noindex and nofollow, no-referrer, and isolated external links. The school mailbox formerly embedded in the public HTML was removed. Students can copy a local draft or open their mail app and choose an approved College recipient. No draft is submitted by SON. Confirm a role-based College contact and support procedure. Removal from this branch does not erase earlier commits or live copies. |
+| Maintenance | Stable IDs, local storage keys, JSON formats, backup formats and page paths preserved. CI still uses the existing pull-request workflow. The public CSV contains editorial evidence only. No local screenshots or downloads are committed. |
 
-## Newly listed learning resources
-The Open University OpenLearn:
-- https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/
-- https://www.open.edu/openlearn/education-development/childhood-youth/supporting-childrens-development/
-- https://www.open.edu/openlearn/health-sports-psychology/supporting-children-and-young-peoples-wellbeing/content-section-0
-- https://www.open.edu/openlearn/health-sports-psychology/childrens-wellbeing-and-creativity/content-section-0
+## Test evidence
 
-## Mandatory publication gate
-- [x] College publication approval confirmed by project owner; school communications link distribution only.
-- [ ] Browser check on current Chrome, Safari and mobile layouts.
-- [ ] Keyboard-navigation, focus, responsive overflow and screen-reader review.
-- [ ] All internal navigation, forms, tour, filters, cards, saved exports/imports, dark/light readability where applicable.
-- [ ] Individual verification of older opportunity links, deadlines, application costs and eligibility.
-- [ ] Individual verification of older qualifications: course-specific URL, registration ages, certificate cost and credential type.
-- [ ] Check that any College-specific eligibility and local listings are accurate.
-- [ ] Confirm no collection of personal details; confirm third-party submission links and privacy information are appropriate.
-- [ ] Recheck close deadlines on launch day, especially applications closing in December 2026.
-- [ ] Recheck site availability, custom domain, HTTPS, hosting and social preview metadata when deployment details are known.
+- On main the existing static check passed. Chromium failed at a stale total of 434 while the data had 435 records. The [earlier pull request job](https://github.com/ExploreSON/student-opportunities-network/actions/runs/49029232565/job/150808980034) failed at the same assertion on line 33 with 436 actual and 434 expected. The new test computes the expected number from the source catalogue and separately verifies the displayed cards and filters.
+- `node qa/check-site.mjs` passed after implementation. Checks include parsing scripts and data, selectors and anchors, required fields, URL safety, duplicates, valid calendar dates, provider evidence, consistent open status, privacy metadata and the original regression IDs.
+- `node qa/browser-smoke.mjs` passed locally using Playwright 1.62.1 and Chromium 156.0.8078.79. It independently reads the data instead of using a stale literal count. The Macquarie listing is still checked across all statuses so the test remains useful after expiry. A simulated Sydney clock covers green, orange, red, grey and ongoing indicators, midnight, saved expiry, future and unconfirmed rounds, event ends and expired picks. The simulated multi-week jump is split into shorter intervals to stay within the timer limit.
+- Browser checks also exercise all level counts, combined filters, sort modes, page controls, empty results, persistence and valid and invalid imports for both shortlists, course and opportunity navigation, keyboard focus, tour controls, quote rotation, support draft preparation, copy controls, resets and absence of page errors or unexpected network requests. No outgoing mail, provider transaction or external application was submitted. Mail-client integration and clipboard contents on managed devices remain unverified.
+- Reviewed rendered home, card, expanded detail, filter and course layouts. The [hosted run on the implementation](https://github.com/ExploreSON/student-opportunities-network/actions/runs/49035206087) passed both smoke and browser jobs, including screenshot upload at all three tested viewport sizes. See [pull request 9](https://github.com/ExploreSON/student-opportunities-network/pull/9) for subsequent checks. The 675 review rows were also matched by ID, title and source to the two page catalogues.
+- Source responses were screened separately from CI. Static validation cannot tell whether a destination has since moved, closed or changed ownership. A cached page, registration invitation or public form does not guarantee acceptance.
 
-The existing historical catalogue includes older unverified records. Automated date expiry does not independently validate an organiser's present availability. For public use, continue the regular manual verification/update workflow; do not claim every listed record was freshly rechecked.
+## School-only access and launch decisions
 
-## Release note
-This preparation does not itself deploy or publish the website. Publish after remaining catalogue and release checks.
-
-## Follow-up catalogue review — 12 December 2026
-- Seven expired source records archived; 38 open records without today's review marker moved to watchlist. Historical records retained, not certified current.
-- Toyota Dream Car, YRIS essay prize, UNSW STEM hobby and MTA NSW composer rules checked against official pages; eligibility, deadlines and fees corrected where supported.
-- Six previously reviewed deadlines recorded. Deadline verification is not full eligibility or fee verification.
-- Remaining watchlist and qualifications require individual provider checks. School approval confirmed; noindex retained. Recheck before Term 1 distribution.
+1. **College IT must resolve access before restricted distribution.** The current GitHub repository is public. The existing Pages configuration, an unlisted URL, robots directives and link-only distribution cannot authenticate anyone. A crawler may ignore noindex. A public copy remains readable even behind a separate authenticated front door.
+2. If school-only access is required, use an approved school intranet or a host protected by the school identity provider. Restrict access to the authorised student and staff groups, protect both HTML pages and any assets, prevent direct public origin access, and test signed-out, unauthorised and authorised sessions. Separately decide whether public repository contents, history, Pages, future previews and Actions artifacts can remain public. Only authorised administrators should make those changes.
+3. Keep newsletters, mail drafts and support channels free of sensitive information. Bookmarks are local to the browser profile and origin. A shared device or exported file can expose interests. Have students back up both lists before an approved host change. Check a sample restore on the new origin. Review third-party policies, account minimum ages and permissions, especially for online meetings, submissions and geolocation. No analytics, external runtime scripts, user accounts or authentication were introduced here.
+4. **Recheck the content before Term 1.** If nothing else changes, date logic alone would leave 166 open on 1 February 2027, including 47 international, 51 Australian, 34 NSW and 34 district. This is a projection, not verified February availability. Renew expiring international opportunities, check rolling programs and nearly full sessions, confirm announced opening dates and test online forms on the school network. Prioritise the 46 unlinked watch records. Ask staff to approve travel, fees, support contacts and any student publication arrangements.
+5. After review, recheck the approved URL, TLS, response headers, indexing behaviour, accessibility, managed-browser storage and shortlist portability. No merge, deployment, visibility change or authentication setup is included in this work.
